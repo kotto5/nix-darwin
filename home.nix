@@ -66,9 +66,11 @@
     # Enable and configure git
     git = {
       enable = true;
-      userName = "kotto5";
-      userEmail = "kotto555555@gmail.com";
-      extraConfig = {
+      settings = {
+        user = {
+          email = "kotto555555@gmail.com";
+          name = "kotto5";
+        };
         init.defaultBranch = "master";
         pull.rebase = true;
         filter.lfs = {

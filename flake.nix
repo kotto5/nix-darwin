@@ -25,37 +25,36 @@
       configuration =
         { pkgs, lib, ... }:
         {
-          nix.enable = false; # nix-darwin による Nix 設定管理を無効化
+          nix.enable = true;
           # List packages installed in system profile. To search by name, run:
           # $ nix-env -qaP | grep wget
           environment.systemPackages = [ pkgs.vim ];
 
-          # Linux Builder は nix.enable = true に依存しているため、
           # Determinate 環境下では使えません。コメントアウトしてください。
-          # nix = {
-          #   settings = {
-          #     experimental-features = "nix-command flakes";
-          #     trusted-users = [
-          #       "root"
-          #       "kakiba"
-          #     ];
-          #     builders-use-substitutes = true;
-          #   };
-          #   linux-builder = {
-          #     enable = true;
-          #     ephemeral = true;
-          #     maxJobs = 4;
-          #     config = {
-          #       virtualisation = {
-          #         darwin-builder = {
-          #           diskSize = 40 * 1024;
-          #           memorySize = 8 * 1024;
-          #         };
-          #         cores = 6;
-          #       };
-          #     };
-          #   };
-          # };
+          nix = {
+            settings = {
+              experimental-features = "nix-command flakes";
+              trusted-users = [
+                "root"
+                "kakiba"
+              ];
+              builders-use-substitutes = true;
+            };
+            linux-builder = {
+              enable = true;
+              ephemeral = true;
+              maxJobs = 4;
+              config = {
+                virtualisation = {
+                  darwin-builder = {
+                    diskSize = 40 * 1024;
+                    memorySize = 8 * 1024;
+                  };
+                  cores = 6;
+                };
+              };
+            };
+          };
 
           # Enable alternative shell support in nix-darwin.
           # programs.fish.enable = true;
