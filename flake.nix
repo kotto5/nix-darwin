@@ -35,7 +35,7 @@
               experimental-features = "nix-command flakes";
               trusted-users = [
                 "root"
-                "yui"
+                "kakiba"
               ];
               builders-use-substitutes = true;
             };
@@ -77,13 +77,13 @@
             ];
 
           # Define the user for home-manager
-          users.users.yui = {
-            name = "yui";
-            home = "/Users/yui";
+          users.users.kakiba = {
+            name = "kakiba";
+            home = "/Users/kakiba";
             shell = pkgs.zsh;
           };
           # Set primary user for homebrew and other user-specific options
-          system.primaryUser = "yui";
+          system.primaryUser = "kakiba";
           # System defaults configuration
           system.defaults = {
             CustomSystemPreferences."com.apple.security"."com.apple.security.authorization.ignoreArd" = true;
@@ -101,8 +101,8 @@
     in
     {
       # Build darwin flake using:
-      # $ darwin-rebuild build --flake .#Yuis-MacBook-Pro
-      darwinConfigurations."Yuis-MacBook-Pro" = nix-darwin.lib.darwinSystem {
+      # $ darwin-rebuild build --flake .#MacBook-Air
+      darwinConfigurations."MacBook-Air" = nix-darwin.lib.darwinSystem {
         modules = [
           configuration
           home-manager.darwinModules.home-manager
@@ -110,7 +110,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "backup";
-            home-manager.users.yui = {
+            home-manager.users.kakiba = {
               imports = [
                 ./home.nix
                 mac-app-util.homeManagerModules.default

@@ -11,8 +11,8 @@
 
   # Home Manager needs a bit of information about you and the
   # paths it should manage.
-  home.username = "yui";
-  home.homeDirectory = "/Users/yui";
+  home.username = "kakiba";
+  home.homeDirectory = "/Users/kakiba";
 
   # This value determines the Home Manager release that your
   # configuration is compatible with. This helps avoid breakage
@@ -66,8 +66,8 @@
     # Enable and configure git
     git = {
       enable = true;
-      userName = "Yui Nishimura";
-      userEmail = "nisshi.yui79@gmail.com";
+      userName = "kotto5";
+      userEmail = "kotto555555@gmail.com";
       extraConfig = {
         init.defaultBranch = "master";
         pull.rebase = true;
@@ -104,11 +104,6 @@
         };
         initContent =
           let
-            initExtraBeforeCompInit = lib.mkOrder 550 ''
-              # Add completion to fpath
-              fpath=(/Users/yui/.docker/completions $fpath)
-            '';
-
             initExtra = lib.mkOrder 1000 ''
               # Source git prompt script
               source ${gitPromptScript}
@@ -121,7 +116,6 @@
             '';
           in
           lib.mkMerge [
-            initExtraBeforeCompInit
             initExtra
           ];
       };
