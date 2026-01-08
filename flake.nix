@@ -39,6 +39,9 @@
                 "kakiba"
               ];
               builders-use-substitutes = true;
+              # 並列ビルド設定
+              max-jobs = "auto";  # 利用可能なCPUコア数まで並列ビルド
+              cores = 0;          # 各ビルドジョブが使用するコア数（0 = 自動）
             };
             linux-builder = {
               enable = true;
