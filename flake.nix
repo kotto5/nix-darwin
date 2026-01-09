@@ -28,7 +28,10 @@
           nix.enable = true;
           # List packages installed in system profile. To search by name, run:
           # $ nix-env -qaP | grep wget
-          environment.systemPackages = [ pkgs.vim ];
+          environment.systemPackages = with pkgs; [ 
+            vim
+            gnumake
+           ];
 
           # Determinate 環境下では使えません。コメントアウトしてください。
           nix = {
