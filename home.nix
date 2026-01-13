@@ -120,6 +120,12 @@
           in
           lib.mkMerge [
             initExtra
+            # Load custom nix functions
+            ''
+              if [ -f ~/.zsh/functions/nix.zsh ]; then
+                source ~/.zsh/functions/nix.zsh
+              fi
+            ''
           ];
       };
 
