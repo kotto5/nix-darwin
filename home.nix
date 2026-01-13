@@ -31,6 +31,7 @@
     # Development tools
     nodejs # Node.js runtime (was: node)
     bun # Fast JavaScript runtime and package manager
+    pnpm
     # haskell-language-server
     # ghc
     # hlint
