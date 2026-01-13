@@ -45,6 +45,16 @@
               # 並列ビルド設定
               max-jobs = "auto";  # 利用可能なCPUコア数まで並列ビルド
               cores = 0;          # 各ビルドジョブが使用するコア数（0 = 自動）
+              
+              # Cachix 設定 (cartographer プロジェクト用)
+              substituters = [
+                "https://cache.nixos.org/"
+                "https://kotto5.cachix.org"
+              ];
+              trusted-public-keys = [
+                "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+                "kotto5.cachix.org-1:kIqTVHIxWyPkkiJ24ceZpS6JVvs2BE8GTIA48virk/s="
+              ];
             };
             linux-builder = {
               enable = true;
