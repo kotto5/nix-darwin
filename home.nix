@@ -87,6 +87,7 @@
     zsh =
       let
         gitPromptScript = ./script/git-prompt.sh;
+        aliasesScript = ./script/aliases.zshrc;
       in
       {
         enable = true;
@@ -116,17 +117,18 @@
               # ssh agent
               ssh-add >/dev/null 2>/dev/null
               ssh-add --apple-use-keychain ~/.ssh/github >/dev/null 2>/dev/null
-            '';
-          in
-          lib.mkMerge [
-            initExtra
-            # Load custom nix functions
-            ''
+
+              # Source custom nix functions
               if [ -f ~/.zsh/functions/nix.zsh ]; then
                 source ~/.zsh/functions/nix.zsh
               fi
-            ''
-          ];
+
+              # Source kakiba zsh aliases
+              source ${aliasesScript}
+            '';
+
+          in
+          initExtra;
       };
 
     direnv = {
