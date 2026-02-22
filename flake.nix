@@ -112,6 +112,7 @@
             enable = true;
             casks = [
               "blackhole-2ch"
+              "antigravity"
             ];
           };
         };
