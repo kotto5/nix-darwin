@@ -32,6 +32,7 @@
     nodejs # Node.js runtime (was: node)
     bun # Fast JavaScript runtime and package manager
     pnpm
+    uv # Python package manager
     # haskell-language-server
     # ghc
     # hlint
